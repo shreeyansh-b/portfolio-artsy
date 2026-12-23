@@ -5,8 +5,8 @@ import { aboutContent } from '../content/about'
 export const Route = createFileRoute('/about')({
   head: () => ({
     meta: [
-      { title: 'About — Shreeyansh Bhardwaj' },
-      { name: 'description', content: 'A short note from Shreeyansh Bhardwaj.' },
+      { title: 'About' },
+      { name: 'description', content: 'A short note about this archive.' },
     ],
   }),
   component: About,

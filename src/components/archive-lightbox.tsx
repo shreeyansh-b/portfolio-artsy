@@ -1,21 +1,16 @@
 import Lightbox from 'yet-another-react-lightbox'
 import 'yet-another-react-lightbox/styles.css'
 
-import { ArchiveArt } from './archive-art'
-import { archiveFrames, type ArchiveFrame } from '../content/archive'
+import { archiveFrames, archivePhotoByline, archivePhotoSrc } from '../content/archive'
 
-type ArchiveSlide = {
-  type: 'archive-art'
-  frame: ArchiveFrame
-}
+const slides = archiveFrames.map((frame) => ({
+  src: archivePhotoSrc(frame, 'lightbox'),
+  alt: frame.caption,
+  title: frame.title,
+  byline: archivePhotoByline(frame),
+}))
 
-declare module 'yet-another-react-lightbox' {
-  interface SlideTypes {
-    'archive-art': ArchiveSlide
-  }
-}
-
-const slides: ArchiveSlide[] = archiveFrames.map((frame) => ({ type: 'archive-art', frame }))
+const slideLabels = new Map(slides.map((slide) => [slide.src, slide]))
 
 export function ArchiveLightbox({ index, onClose }: Readonly<{
   index: number
@@ -24,24 +19,25 @@ export function ArchiveLightbox({ index, onClose }: Readonly<{
   return (
     <Lightbox
       animation={{ fade: 240, swipe: 340 }}
-      carousel={{ padding: '12%', preload: 2 }}
+      carousel={{ padding: '6%', preload: 0 }}
       className="archive-yarl"
       close={onClose}
       index={index}
       labels={{ Close: 'Close frame', Next: 'Next frame', Previous: 'Previous frame' }}
       open
       render={{
-        slide: ({ slide }) => (
-          slide.type === 'archive-art' ? (
-            <div className="archive-yarl-slide">
-              <ArchiveArt frame={slide.frame} large />
-              <div className="archive-yarl-caption">
-                <p>{slide.frame.caption}</p>
-                <span>FRAME {slide.frame.label}/12</span>
-              </div>
+        slideFooter: ({ slide }) => {
+          if (slide.type !== undefined && slide.type !== 'image') return null
+          const label = slideLabels.get(slide.src)
+          if (!label) return null
+
+          return (
+            <div className="archive-yarl-caption">
+              <p>{label.title}</p>
+              {label.byline && <p className="archive-photo-byline">{label.byline}</p>}
             </div>
-          ) : undefined
-        ),
+          )
+        },
       }}
       slides={slides}
     />

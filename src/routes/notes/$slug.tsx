@@ -10,8 +10,8 @@ export const Route = createFileRoute('/notes/$slug')({
 
     return {
       meta: [
-        { title: note ? `${note.title} — Shreeyansh Bhardwaj` : 'Notes — Shreeyansh Bhardwaj' },
-        { name: 'description', content: note?.body.split('\n\n')[0] ?? 'A note by Shreeyansh Bhardwaj.' },
+        { title: note ? `${note.title}` : 'Notes' },
+        { name: 'description', content: note?.body.split('\n\n')[0] ?? 'A note.' },
       ],
     }
   },

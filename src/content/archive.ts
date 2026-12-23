@@ -1,56 +1,83 @@
-export type ArchiveFrame = {
-  id: string
-  label: string
-  caption: string
-  shape: 'square' | 'tall' | 'wide'
-  palette: 'violet' | 'peach' | 'moss' | 'sun' | 'rose' | 'blue'
-}
-
-export type ArchiveTheme = {
-  id: string
+type PhotoDetails = {
   title: string
-  index: string
-  note: string
-  frames: ArchiveFrame[]
+  taken?: string
+  place?: string
 }
 
-export const archiveThemes: ArchiveTheme[] = [
+type ArchivePhoto = PhotoDetails & {
+  file: string
+  caption: string
+  width: number
+  height: number
+}
+
+function photo(index: number, caption: string, details: PhotoDetails, width = 800, height = 360): ArchivePhoto {
+  return { ...details, file: `travel-${String(index).padStart(2, '0')}.webp`, caption, width, height }
+}
+
+// Public print labels shared by photographs from the same trip.
+const vietnam = { place: 'Vietnam', taken: 'Autumn 2023' }
+const kazakhstan = { place: 'Kazakhstan', taken: 'Early spring 2024' }
+const thailand = { place: 'Thailand', taken: 'Late summer 2026' }
+const mountainLake = photo(12, 'Blue water between forested mountain slopes', { title: 'Below the treeline', ...kazakhstan })
+const harbour = photo(14, 'Boats in a harbour under a blue evening sky', { title: 'At anchor, after dusk', ...thailand }, 800, 369)
+const palms = photo(15, 'Palms leaning over a sandy beach', { title: 'Palms over the tide', ...thailand }, 370, 800)
+const redBridge = photo(5, 'A red bridge glimpsed through the trees', { title: 'Red through the leaves', ...vietnam })
+const hillside = photo(16, 'A wooded hillside seen from across the bay', { title: 'Across the bay', ...thailand }, 800, 369)
+
+export const homeArchivePhotos = {
+  cover: mountainLake,
+  landscape: harbour,
+  portrait: palms,
+  details: [redBridge, hillside],
+}
+
+export const archiveThemes = [
   {
-    id: 'soft-focus',
-    index: '01',
-    title: 'Soft focus',
-    note: 'A few frames that chose atmosphere over evidence.',
+    id: 'street-level',
+    title: 'Street level',
     frames: [
-      { id: 'soft-focus-01', label: '01', caption: 'a window doing its best impression of a memory', shape: 'tall', palette: 'violet' },
-      { id: 'soft-focus-02', label: '02', caption: 'the last warm part of an ordinary afternoon', shape: 'wide', palette: 'sun' },
-      { id: 'soft-focus-03', label: '03', caption: 'somewhere between purple and blue', shape: 'square', palette: 'blue' },
-      { id: 'soft-focus-04', label: '04', caption: 'light caught in the corner of the room', shape: 'square', palette: 'rose' },
+      photo(1, 'A scooter crossing a tree-lined street', {
+        title: 'Passing through the shade',
+        ...vietnam,
+      }),
+      photo(4, 'A narrow street between yellow shopfronts', { title: 'The yellow lane', ...vietnam }, 485, 800),
+      redBridge,
+      photo(13, 'Tables beneath strings of flags in a covered market', { title: 'Under the bunting', ...thailand }, 800, 370),
+      photo(9, 'A blue bus passing bare trees', { title: 'Blue bus, bare branches', ...kazakhstan }),
+      photo(10, 'Snowy peaks at the end of a city street', { title: 'Snow at the end of the street', ...kazakhstan }),
     ],
   },
   {
-    id: 'in-between',
-    index: '02',
-    title: 'In between',
-    note: 'The part that happens before a plan, after a detour, or in the middle of both.',
+    id: 'higher-ground',
+    title: 'Higher ground',
     frames: [
-      { id: 'in-between-01', label: '05', caption: 'a little space between leaving and arriving', shape: 'wide', palette: 'peach' },
-      { id: 'in-between-02', label: '06', caption: 'one more song before the next thing', shape: 'tall', palette: 'moss' },
-      { id: 'in-between-03', label: '07', caption: 'the day had a softer edge here', shape: 'square', palette: 'violet' },
-      { id: 'in-between-04', label: '08', caption: 'too much colour to call it a coincidence', shape: 'square', palette: 'sun' },
+      photo(6, 'A road winding past snowbanks', { title: 'The road through snow', ...kazakhstan }),
+      photo(7, 'A cabin beneath a mountain pass', { title: 'Cabin below the pass', ...kazakhstan }),
+      photo(11, 'A vehicle on a dirt road between ochre hills', { title: 'An ochre detour', ...kazakhstan }),
+      mountainLake,
     ],
   },
   {
-    id: 'after-the-sun',
-    index: '03',
-    title: 'After the sun',
-    note: 'When the light leaves slowly enough to make everything look possible.',
+    id: 'waterside',
+    title: 'Waterside',
     frames: [
-      { id: 'after-the-sun-01', label: '09', caption: 'the sky kept the receipt', shape: 'tall', palette: 'rose' },
-      { id: 'after-the-sun-02', label: '10', caption: 'a quiet kind of orange', shape: 'square', palette: 'peach' },
-      { id: 'after-the-sun-03', label: '11', caption: 'blue hour, but not the serious kind', shape: 'wide', palette: 'blue' },
-      { id: 'after-the-sun-04', label: '12', caption: 'just enough left to see by', shape: 'square', palette: 'moss' },
+      harbour,
+      palms,
+      photo(8, 'A row of lights across the water at dusk', { title: 'Lights on the far bank', ...kazakhstan }),
+      hillside,
+      photo(2, 'Hills and stone walls reflected in still water', { title: 'The hill, twice', ...vietnam }),
+      photo(3, 'A bright blue sky reflected in a lake', { title: 'A second sky', ...vietnam }),
     ],
   },
 ]
 
 export const archiveFrames = archiveThemes.flatMap((theme) => theme.frames)
+
+export function archivePhotoByline(frame: ArchivePhoto) {
+  return [frame.place?.trim(), frame.taken?.trim()].filter(Boolean).join(' · ')
+}
+
+export function archivePhotoSrc(frame: ArchivePhoto, size: 'thumbnails' | 'lightbox' = 'thumbnails') {
+  return `/images/archive/${size}/${frame.file}`
+}

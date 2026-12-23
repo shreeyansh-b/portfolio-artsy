@@ -1,6 +1,7 @@
 type WorkMedia = {
   src: string
   alt: string
+  caption?: string
 }
 
 type WorkMediaBlock =
@@ -52,7 +53,14 @@ export const workProjects: readonly WorkProject[] = [
     role: 'Graphics programming',
     tools: ['C++', 'OpenGL', 'GLSL', 'GLFW', 'GLM', 'GLAD'],
     repository: 'https://github.com/shreeyansh-b/open-gl-prac',
-    media: [],
+    media: [{
+      layout: 'hero',
+      items: [{
+        src: '/images/work/open-gl-prac/lighting-study.svg',
+        alt: 'Illustration of two cubes casting shadows',
+        caption: 'Lighting study illustration',
+      }],
+    }],
   },
   {
     slug: 'meme-generator',

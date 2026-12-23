@@ -1,43 +1,32 @@
 import { useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 
-type FillState = 'idle' | 'entered' | 'leaving'
-
-type AnimatedLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
-  children: ReactNode
+function ButtonLabel({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <span className="button-label">{children}</span>
+      <span className="button-wipe" aria-hidden="true">
+        <span className="button-label">{children}</span>
+      </span>
+    </>
+  )
 }
 
-export function AnimatedLink({ children, className = '', onBlur, onFocus, onMouseEnter, onMouseLeave, ...props }: AnimatedLinkProps) {
-  const [fillState, setFillState] = useState<FillState>('idle')
+function useButtonWipe() {
+  const [interacted, setInteracted] = useState(false)
+  return {
+    'data-interacted': interacted || undefined,
+    onPointerEnter: () => setInteracted(true),
+    onFocus: () => setInteracted(true),
+  }
+}
+
+export function AnimatedLink({ children, className = '', ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
+  const wipe = useButtonWipe()
 
   return (
-    <a
-      {...props}
-      className={`round-link ${className}`}
-      data-fill-state={fillState}
-      onBlur={(event) => {
-        setFillState('leaving')
-        onBlur?.(event)
-      }}
-      onFocus={(event) => {
-        setFillState('entered')
-        onFocus?.(event)
-      }}
-      onMouseEnter={(event) => {
-        setFillState('entered')
-        onMouseEnter?.(event)
-      }}
-      onMouseLeave={(event) => {
-        setFillState('leaving')
-        onMouseLeave?.(event)
-      }}
-      onTransitionEnd={(event) => {
-        if (fillState === 'leaving' && event.propertyName === 'transform' && event.target === event.currentTarget) {
-          setFillState('idle')
-        }
-      }}
-    >
-      <span className="button-label">{children}</span>
+    <a {...props} {...wipe} className={`round-link ${className}`}>
+      <ButtonLabel>{children}</ButtonLabel>
     </a>
   )
 }
@@ -45,29 +34,17 @@ export function AnimatedLink({ children, className = '', onBlur, onFocus, onMous
 type AnimatedRouteLinkProps = {
   children: ReactNode
   className?: string
-  to: '/about'
-}
+} & (
+  | { to: '/about' | '/work'; params?: never }
+  | { to: '/notes/$slug'; params: { slug: string } }
+)
 
-export function AnimatedRouteLink({ children, className = '', to }: Readonly<AnimatedRouteLinkProps>) {
-  const [fillState, setFillState] = useState<FillState>('idle')
+export function AnimatedRouteLink({ children, className = '', ...route }: AnimatedRouteLinkProps) {
+  const wipe = useButtonWipe()
 
   return (
-    <Link
-      className={`round-link ${className}`}
-      data-fill-state={fillState}
-      onBlur={() => setFillState('leaving')}
-      onFocus={() => setFillState('entered')}
-      onMouseEnter={() => setFillState('entered')}
-      onMouseLeave={() => setFillState('leaving')}
-      onTransitionEnd={(event) => {
-        if (fillState === 'leaving' && event.propertyName === 'transform' && event.target === event.currentTarget) {
-          setFillState('idle')
-        }
-      }}
-      resetScroll={true}
-      to={to}
-    >
-      <span className="button-label">{children}</span>
+    <Link {...route} {...wipe} className={`round-link ${className}`} resetScroll={true}>
+      <ButtonLabel>{children}</ButtonLabel>
     </Link>
   )
 }
