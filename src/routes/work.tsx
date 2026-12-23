@@ -4,7 +4,7 @@ export const Route = createFileRoute('/work')({
   head: () => ({
     meta: [
       { title: 'Work' },
-      { name: 'description', content: 'Small experiments and project stories.' },
+      { name: 'description', content: 'Software experiments in graphics, image editing, and command-line tools.' },
     ],
   }),
   component: WorkLayout,

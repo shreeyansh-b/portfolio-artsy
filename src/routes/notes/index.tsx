@@ -14,9 +14,9 @@ function NotesIndex() {
       <section className="page-frame grid gap-8 py-10 md:grid-cols-12 md:py-14">
         <div className="md:col-span-5">
           <p className="eyebrow">02 / Notes</p>
-          <h1 className="mt-5 font-display text-[clamp(3.75rem,6vw,6rem)] leading-[0.82] italic tracking-[-0.05em] text-plum">For later,<br />or right now.</h1>
+          <h1 className="mt-5 font-display text-[clamp(3.75rem,6vw,6rem)] leading-[0.82] italic tracking-[-0.05em] text-plum">The pause<br />between tracks.</h1>
         </div>
-        <p className="max-w-md self-end text-lg leading-relaxed text-ink/70 md:col-span-5 md:col-start-8">Small writing about the things that linger: a bit of weather, a passing thought, a song before the next one.</p>
+        <p className="max-w-md self-end text-lg leading-relaxed text-ink/70 md:col-span-5 md:col-start-8">Short notes on how a shader handles light, what a log file can tell you, and when I leave a song playing.</p>
       </section>
 
       {featuredNote ? (
@@ -27,7 +27,7 @@ function NotesIndex() {
               <h2 className="font-display text-5xl leading-[0.86] italic tracking-tight md:col-span-7 md:text-7xl">{featuredNote.title}</h2>
               <div className="md:col-span-4 md:col-start-9">
                 <p className="text-base leading-relaxed text-cream/75">{featuredNote.body.split('\n\n')[0]}</p>
-                <span className="mt-6 inline-block border-b border-cream/50 pb-1 text-xs font-semibold uppercase tracking-[0.16em]">Read slowly ↗</span>
+                <span className="mt-6 inline-block border-b border-cream/50 pb-1 text-xs font-semibold uppercase tracking-[0.16em]">Read the note ↗</span>
               </div>
             </div>
           </Link>
@@ -36,7 +36,7 @@ function NotesIndex() {
 
       <section className="py-14 md:py-20">
         <div className="page-frame">
-          <p className="eyebrow">More to keep around</p>
+          <p className="eyebrow">More notes</p>
         </div>
         <div className="mt-7 border-y border-ink/20">
           {smallerNotes.map((note, index) => (
@@ -46,7 +46,7 @@ function NotesIndex() {
                 <h2 className="font-display text-4xl leading-[0.9] italic tracking-tight md:text-5xl">{note.title}</h2>
               </div>
               <span className="relative z-10 text-xs font-medium uppercase tracking-[0.16em] text-ink/60 md:col-span-4">{formatNoteDate(note.date)}</span>
-              <IndexedListRowAction>Open ↗</IndexedListRowAction>
+              <IndexedListRowAction>Read note ↗</IndexedListRowAction>
             </IndexedListRow>
           ))}
         </div>

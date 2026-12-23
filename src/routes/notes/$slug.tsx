@@ -11,7 +11,7 @@ export const Route = createFileRoute('/notes/$slug')({
     return {
       meta: [
         { title: note ? `${note.title}` : 'Notes' },
-        { name: 'description', content: note?.body.split('\n\n')[0] ?? 'A note.' },
+        { name: 'description', content: note?.body.split('\n\n')[0] ?? 'Short notes on graphics, code, music, and photography.' },
       ],
     }
   },
@@ -27,7 +27,7 @@ function NoteStory() {
     return (
       <main className="page-frame py-10 md:py-14">
         <p className="eyebrow">Note / not found</p>
-        <h1 className="mt-5 font-display text-[clamp(3.75rem,6vw,6rem)] leading-[0.82] italic tracking-[-0.05em] text-plum">Nothing here yet.</h1>
+        <h1 className="mt-5 font-display text-[clamp(3.75rem,6vw,6rem)] leading-[0.82] italic tracking-[-0.05em] text-plum">Note not found.</h1>
       </main>
     )
   }
@@ -41,7 +41,7 @@ function NoteStory() {
           <div className="mt-8 flex flex-wrap gap-2">
             {note.tags.map((tag) => <span className="border border-ink/25 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.14em]" key={tag}>{tag}</span>)}
           </div>
-          {relatedWork ? <Link className="mt-7 inline-block border-b border-magenta pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-plum transition-transform hover:translate-x-1" params={{ slug: relatedWork.slug }} resetScroll={true} to="/work/$slug">From work / {relatedWork.title} ↗</Link> : null}
+          {relatedWork ? <Link className="mt-7 inline-block border-b border-magenta pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-plum transition-transform hover:translate-x-1" params={{ slug: relatedWork.slug }} resetScroll={true} to="/work/$slug">Related project · {relatedWork.title} ↗</Link> : null}
           <div className="note-content mt-12">
             <ReactMarkdown>{note.body}</ReactMarkdown>
           </div>

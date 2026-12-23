@@ -6,10 +6,8 @@ featured: true
 work: a-room-full-of-lights
 ---
 
-I started this project wanting to understand the parts of an image that are easy to take for granted: where depth comes from, why one surface catches light differently from another, and how much movement changes the feeling of a scene.
+I wanted to see how much depth I could get out of a few textured cubes. I gave the scene a directional light, four point lights, and a camera I could move through it.
 
-The scene is deliberately small. A few cubes, textured material maps, a directional light, and four point lights became enough to make the room feel less like coordinates and more like a place.
+The point lights were the part I wanted to understand. Their intensity falls off with distance, so one face of a cube can catch a light that barely reaches the next cube over. Moving the camera gives you a different view of those same surfaces.
 
-The useful part was building it from lower-level pieces. Vertex data becomes geometry. Shaders decide how each pixel responds. A first-person camera turns a still composition into something you can enter. None of this is new technology, but seeing the chain work together made graphics programming feel far less abstract.
-
-I still like that the project does not pretend to be a finished world. It is a study in giving simple things weight, shadow, and somewhere to be.
+Building it from vertex data and shaders made the connection between the code and the image easier to see. Change how a light falls off, and you can see it in the space between two cubes.

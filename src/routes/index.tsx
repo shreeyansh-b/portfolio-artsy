@@ -1,14 +1,14 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { AnimatedLink, AnimatedRouteLink } from '../components/animated-link'
-import { archivePhotoSrc, homeArchivePhotos } from '../content/archive'
+import { archivePhotoByline, archivePhotoSrc, homeArchivePhotos } from '../content/archive'
 import { formatNoteDate, notes } from '../content/notes'
 import { getWorkProject } from '../content/work'
 
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { name: 'description', content: 'A personal archive of photographs, short notes, and experiments in light and code.' },
+      { name: 'description', content: 'Travel photographs, short notes, and experiments with graphics and interfaces.' },
     ],
   }),
   component: Home,
@@ -16,6 +16,16 @@ export const Route = createFileRoute('/')({
 
 const selectedWork = ['a-room-full-of-lights', 'meme-generator']
 const homeNote = notes.find((note) => !note.workSlug)
+
+function PhotoCaption({ photo }: { photo: (typeof homeArchivePhotos)['cover'] }) {
+  const byline = archivePhotoByline(photo)
+  return (
+    <figcaption>
+      <span className="archive-frame-caption">{photo.title}</span>
+      {byline && <span className="archive-photo-byline">{byline}</span>}
+    </figcaption>
+  )
+}
 
 function Home() {
   const { cover, landscape, portrait, details } = homeArchivePhotos
@@ -25,17 +35,14 @@ function Home() {
       <section className="editorial-spread">
         <div className="editorial-copy">
           <h1 className="editorial-title">Made <em>&amp; kept.</em></h1>
-          <p className="mt-6 max-w-xs leading-relaxed text-ink/75">An archive of photographs, short notes, and experiments in light and code.</p>
+          <p className="mt-6 max-w-xs leading-relaxed text-ink/75">Travel photographs sit alongside small software projects and notes on making them.</p>
           <AnimatedLink className="mt-6" href="#selected">View projects <span aria-hidden="true">↓</span></AnimatedLink>
         </div>
         <figure className="min-w-0">
           <Link className="editorial-media editorial-cover photo-vignette" resetScroll={true} to="/archive" aria-label="Browse the photography archive">
             <img alt={cover.caption} src={archivePhotoSrc(cover)} width={cover.width} height={cover.height} fetchPriority="high" />
           </Link>
-          <figcaption className="editorial-caption">
-            <Link className="hover:underline" resetScroll={true} to="/archive">Photography archive ↗</Link>
-            <span>Higher ground</span>
-          </figcaption>
+          <PhotoCaption photo={cover} />
         </figure>
       </section>
 
@@ -72,20 +79,29 @@ function Home() {
           </Link>
         </div>
         <div className="home-photo-sequence">
-          <div className="home-photo-landscape photo-vignette">
-            <img alt={landscape.caption} decoding="async" height={landscape.height} loading="lazy" src={archivePhotoSrc(landscape)} width={landscape.width} />
-          </div>
+          <figure className="min-w-0">
+            <div className="home-photo-landscape photo-vignette">
+              <img alt={landscape.caption} decoding="async" height={landscape.height} loading="lazy" src={archivePhotoSrc(landscape)} width={landscape.width} />
+            </div>
+            <PhotoCaption photo={landscape} />
+          </figure>
           <div className="home-photo-details">
             {details.map((photo) => (
-              <div className="photo-vignette" key={photo.file}>
-                <img alt={photo.caption} decoding="async" height={photo.height} loading="lazy" src={archivePhotoSrc(photo)} width={photo.width} />
-              </div>
+              <figure className="min-w-0" key={photo.file}>
+                <div className="photo-vignette">
+                  <img alt={photo.caption} decoding="async" height={photo.height} loading="lazy" src={archivePhotoSrc(photo)} width={photo.width} />
+                </div>
+                <PhotoCaption photo={photo} />
+              </figure>
             ))}
           </div>
         </div>
-        <div className="home-photo-portrait photo-vignette">
-          <img alt={portrait.caption} decoding="async" height={portrait.height} loading="lazy" src={archivePhotoSrc(portrait)} width={portrait.width} />
-        </div>
+        <figure className="home-photo-portrait">
+          <div className="photo-vignette">
+            <img alt={portrait.caption} decoding="async" height={portrait.height} loading="lazy" src={archivePhotoSrc(portrait)} width={portrait.width} />
+          </div>
+          <PhotoCaption photo={portrait} />
+        </figure>
       </section>
 
       {homeNote ? (

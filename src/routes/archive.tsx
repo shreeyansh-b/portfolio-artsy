@@ -8,7 +8,7 @@ export const Route = createFileRoute('/archive')({
   head: () => ({
     meta: [
       { title: 'Archive' },
-      { name: 'description', content: 'A privacy-conscious archive of photographs organised by feeling, not location.' },
+      { name: 'description', content: 'Travel photographs from Vietnam, Kazakhstan, and Thailand, arranged by scene.' },
     ],
   }),
   component: Archive,
@@ -22,19 +22,22 @@ function Archive() {
       <section className="page-frame grid gap-8 py-10 md:grid-cols-12 md:py-14">
         <div className="md:col-span-4">
           <p className="eyebrow">01 / Archive</p>
-          <h1 className="mt-5 font-display text-[clamp(3.75rem,6vw,6rem)] leading-[0.82] italic tracking-[-0.05em] text-plum">Keep what<br />felt like<br />something.</h1>
+          <h1 className="mt-5 font-display text-[clamp(3.75rem,6vw,6rem)] leading-[0.82] italic tracking-[-0.05em] text-plum">In passing.</h1>
         </div>
         <div className="flex max-w-md flex-col justify-end md:col-span-5 md:col-start-7">
-          <p className="text-lg leading-relaxed text-ink/75">A privacy-conscious collection of frames, arranged by feeling instead of place or date.</p>
-          <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55">Select a frame to look closer / esc to return</p>
+          <div className="text-lg leading-relaxed text-ink/75">
+            <p><dfn className="font-display text-3xl italic text-plum" lang="fr">dépaysement</dfn> <span className="ml-2 text-sm text-ink/65">French noun</span></p>
+            <p className="mt-1 font-extralight italic">The feeling of being somewhere unfamiliar.</p>
+          </div>
+          <p className="archive-pull-quote">
+            <span aria-hidden="true" className="archive-quote-mark">“</span>
+            The pleasure of walking a little farther than you meant to.
+          </p>
         </div>
       </section>
 
-      <div className="border-y border-ink/20 px-5 py-4 md:px-8">
-        <p className="mx-auto max-w-7xl font-display text-2xl italic text-plum">{archiveFrames.length} photographs across {archiveThemes.length} collections.</p>
-      </div>
-
-      <div className="page-frame py-16 md:py-24">
+      <div className="page-frame pb-16 md:pb-24">
+        <hr className="mb-10 border-0 border-t border-rule md:mb-14" />
         {archiveThemes.map((theme, index) => (
           <section className="archive-theme" id={theme.id} key={theme.id}>
             <div className="mb-7 flex items-baseline gap-4 border-b border-ink/25 pb-5">

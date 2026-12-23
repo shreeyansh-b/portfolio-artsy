@@ -1,17 +1,17 @@
 export const aboutContent = {
   eyebrow: '04 / About',
-  title: 'A little bit about the person behind this.',
-  introduction: 'This is a place for the things I’m making, noticing, and not quite ready to turn into a neat story yet.',
-  note: 'I like building small interfaces, following half-formed ideas, and keeping a record of the moments that make an ordinary day feel less ordinary.',
+  title: 'Behind the archive.',
+  introduction: 'This is where I keep photographs from the road and software I make out of curiosity.',
+  note: 'Sometimes the work is a room made out of cubes. Sometimes it’s a photograph of the far bank just as the lights come on.',
   links: [
     {
       label: 'GitHub',
-      detail: 'Code, experiments, and works in progress',
+      detail: 'Source code and experiments',
       href: 'https://github.com/shreeyansh-b',
     },
     {
       label: 'LinkedIn',
-      detail: 'A more conventional corner of the internet',
+      detail: 'Professional profile',
       href: 'https://www.linkedin.com/in/shreeyansh/',
     },
   ],

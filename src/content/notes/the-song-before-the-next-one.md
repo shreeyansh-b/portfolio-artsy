@@ -5,4 +5,4 @@ tags: music, in between
 featured: false
 ---
 
-The best part of a playlist is sometimes the tiny pause where you decide not to skip.
+There’s a moment near the end of a song when I’m tempted to skip ahead. Sometimes I leave it playing just to hear how the next one comes in.

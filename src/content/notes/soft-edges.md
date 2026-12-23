@@ -5,4 +5,4 @@ tags: noticing, light
 featured: false
 ---
 
-I keep thinking about how many good things only make sense when they are slightly out of focus.
+In a slightly blurred photograph, my eye goes to the patches of colour first. I like seeing what’s left of the scene once the edges soften.

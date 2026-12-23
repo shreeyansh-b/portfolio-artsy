@@ -6,7 +6,7 @@ export const Route = createFileRoute('/about')({
   head: () => ({
     meta: [
       { title: 'About' },
-      { name: 'description', content: 'A short note about this archive.' },
+      { name: 'description', content: 'About the personal archive of photographs, software experiments, and notes.' },
     ],
   }),
   component: About,
@@ -25,7 +25,7 @@ function About() {
 
       <section className="border-y border-ink/20 bg-plum px-5 py-14 text-cream md:px-8 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-12">
-          <p className="eyebrow text-cream/60 md:col-span-3">A small note</p>
+          <p className="eyebrow text-cream/60 md:col-span-3">Behind the work</p>
           <p className="max-w-3xl font-display text-4xl leading-[0.98] italic md:col-span-7 md:text-5xl">{aboutContent.note}</p>
         </div>
       </section>
@@ -41,7 +41,7 @@ function About() {
                   <h2 className="font-display text-4xl leading-[0.9] italic tracking-tight text-plum md:text-5xl">{link.label}</h2>
                   <p className="mt-3 text-base text-ink/65">{link.detail}</p>
                 </div>
-                <span className="w-fit border-b border-transparent pb-1 text-xs font-semibold uppercase tracking-[0.16em] transition-[border-color,transform] duration-300 group-hover:translate-x-1 group-hover:border-magenta md:col-span-2 md:col-start-11 md:justify-self-end">Visit ↗</span>
+                <span className="w-fit border-b border-transparent pb-1 text-xs font-semibold uppercase tracking-[0.16em] transition-[border-color,transform] duration-300 group-hover:translate-x-1 group-hover:border-magenta md:col-span-2 md:col-start-11 md:justify-self-end">Open profile ↗</span>
               </div>
             </a>
           ))}

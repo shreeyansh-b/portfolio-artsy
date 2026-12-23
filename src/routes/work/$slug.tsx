@@ -11,7 +11,7 @@ export const Route = createFileRoute('/work/$slug')({
     return {
       meta: [
         { title: project ? `${project.title}` : 'Work' },
-        { name: 'description', content: project?.summary ?? 'A project from the archive.' },
+        { name: 'description', content: project?.summary ?? 'Selected software projects and experiments.' },
       ],
     }
   },
@@ -27,7 +27,7 @@ function WorkStory() {
     return (
       <main className="page-frame py-16 md:py-24">
         <p className="eyebrow">Work / not found</p>
-        <h1 className="mt-5 font-display text-[clamp(3.75rem,6vw,6rem)] leading-[0.82] italic tracking-[-0.05em] text-plum">Nothing here yet.</h1>
+        <h1 className="mt-5 font-display text-[clamp(3.75rem,6vw,6rem)] leading-[0.82] italic tracking-[-0.05em] text-plum">Project not found.</h1>
       </main>
     )
   }
@@ -37,7 +37,7 @@ function WorkStory() {
   return (
     <main className="page-frame">
       <header className="editorial-project-heading">
-        <Link className="eyebrow hover:underline" resetScroll={true} to="/work">← Work index</Link>
+        <Link className="eyebrow hover:underline" resetScroll={true} to="/work">← All work</Link>
         <h1 className="editorial-title mt-5">{project.title}</h1>
       </header>
 
@@ -88,7 +88,7 @@ function WorkStory() {
       ))}
 
       <div className="editorial-section-heading mt-14 pb-12">
-        <AnimatedRouteLink to="/work">More work <span aria-hidden="true">↗</span></AnimatedRouteLink>
+        <AnimatedRouteLink to="/work">All work <span aria-hidden="true">↗</span></AnimatedRouteLink>
       </div>
     </main>
   )
