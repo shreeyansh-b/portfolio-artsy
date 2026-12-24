@@ -17,12 +17,18 @@ export const Route = createFileRoute('/')({
 const selectedWork = ['a-room-full-of-lights', 'meme-generator']
 const homeNote = notes.find((note) => !note.workSlug)
 
-function PhotoCaption({ photo }: { photo: (typeof homeArchivePhotos)['cover'] }) {
+function PhotoCaption({ photo, archiveCue = false }: {
+  photo: (typeof homeArchivePhotos)['cover']
+  archiveCue?: boolean
+}) {
   const byline = archivePhotoByline(photo)
   return (
-    <figcaption>
-      <span className="archive-frame-caption">{photo.title}</span>
-      {byline && <span className="archive-photo-byline">{byline}</span>}
+    <figcaption className={archiveCue ? 'home-cover-caption' : undefined}>
+      <span>
+        <span className="archive-frame-caption">{photo.title}</span>
+        {byline && <span className="archive-photo-byline">{byline}</span>}
+      </span>
+      {archiveCue && <span className="home-text-link">Browse the archive <span aria-hidden="true">↗</span></span>}
     </figcaption>
   )
 }
@@ -38,12 +44,14 @@ function Home() {
           <p className="mt-6 max-w-xs leading-relaxed text-ink/75">Travel photographs sit alongside small software projects and notes on making them.</p>
           <AnimatedLink className="mt-6" href="#selected">View projects <span aria-hidden="true">↓</span></AnimatedLink>
         </div>
-        <figure className="min-w-0">
-          <Link className="editorial-media editorial-cover photo-vignette" resetScroll={true} to="/archive" aria-label="Browse the photography archive">
-            <img alt={cover.caption} src={archivePhotoSrc(cover)} width={cover.width} height={cover.height} fetchPriority="high" />
-          </Link>
-          <PhotoCaption photo={cover} />
-        </figure>
+        <Link aria-label={`Browse the archive: ${cover.caption}`} className="home-cover-link min-w-0" resetScroll={true} to="/archive">
+          <figure>
+            <div className="editorial-media editorial-cover photo-vignette">
+              <img alt={cover.caption} src={archivePhotoSrc(cover)} width={cover.width} height={cover.height} fetchPriority="high" />
+            </div>
+            <PhotoCaption photo={cover} archiveCue />
+          </figure>
+        </Link>
       </section>
 
       <section className="editorial-section" id="selected">
@@ -74,7 +82,7 @@ function Home() {
       <section aria-labelledby="home-archive" className="home-photo-spread">
         <div className="home-photo-caption">
           <h2 id="home-archive" className="font-display text-4xl leading-none md:text-5xl">From the archive</h2>
-          <Link className="mt-4 inline-block text-sm underline underline-offset-4 hover:text-magenta" resetScroll={true} to="/archive">
+          <Link className="home-text-link mt-2" resetScroll={true} to="/archive">
             Browse photographs <span aria-hidden="true">↗</span>
           </Link>
         </div>
@@ -107,7 +115,7 @@ function Home() {
       {homeNote ? (
         <section aria-labelledby="home-note-title" className="home-note">
           <div className="home-note-meta">
-            <Link className="eyebrow hover:underline" resetScroll={true} to="/notes">Notes <span aria-hidden="true">↗</span></Link>
+            <Link className="home-text-link" resetScroll={true} to="/notes">All notes <span aria-hidden="true">↗</span></Link>
             <time className="text-xs text-ink/65" dateTime={homeNote.date}>{formatNoteDate(homeNote.date)}</time>
           </div>
           <article className="min-w-0">

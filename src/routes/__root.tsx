@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { HeadContent, Outlet, Scripts, createRootRoute, useLocation } from '@tanstack/react-router'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
@@ -44,6 +44,8 @@ function RootComponent() {
 }
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
     <html lang="en">
       <head>
@@ -51,9 +53,11 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       </head>
       <body>
         <div className="site-grain min-h-screen">
-          <SiteHeader />
-          {children}
-          <SiteFooter />
+          <SiteHeader menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} />
+          <div inert={menuOpen}>
+            {children}
+            <SiteFooter />
+          </div>
         </div>
         <Scripts />
       </body>

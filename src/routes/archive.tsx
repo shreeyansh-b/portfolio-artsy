@@ -19,19 +19,15 @@ function Archive() {
 
   return (
     <main>
-      <section className="page-frame grid gap-8 py-10 md:grid-cols-12 md:py-14">
-        <div className="md:col-span-4">
-          <p className="eyebrow">01 / Archive</p>
-          <h1 className="mt-5 font-display text-[clamp(3.75rem,6vw,6rem)] leading-[0.82] italic tracking-[-0.05em] text-plum">In passing.</h1>
-        </div>
-        <div className="flex max-w-md flex-col justify-end md:col-span-5 md:col-start-7">
-          <div className="text-lg leading-relaxed text-ink/75">
-            <p><dfn className="font-display text-3xl italic text-plum" lang="fr">dépaysement</dfn> <span className="ml-2 text-sm text-ink/65">French noun</span></p>
-            <p className="mt-1 font-extralight italic">The feeling of being somewhere unfamiliar.</p>
+      <section className="page-frame archive-hero-label">
+        <h1 className="archive-hero-title">In passing.</h1>
+        <div className="archive-hero-copy">
+          <div className="archive-hero-definition">
+            <p><dfn lang="fr">dépaysement</dfn> <span>French noun</span></p>
+            <p>The feeling of being somewhere unfamiliar.</p>
           </div>
-          <p className="archive-pull-quote">
-            <span aria-hidden="true" className="archive-quote-mark">“</span>
-            The pleasure of walking a little farther than you meant to.
+          <p className="archive-hero-quote">
+            <span aria-hidden="true">“</span>The pleasure of walking a little farther than you meant to.
           </p>
         </div>
       </section>

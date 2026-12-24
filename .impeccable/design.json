@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T08:42:24.092Z",
+  "title": "Design System: Personal Archive",
+  "extensions": {
+    "colorMeta": {
+      "cream": {
+        "role": "neutral",
+        "displayName": "Gallery Paper",
+        "canonical": "#f2f0e8",
+        "tonalRamp": [
+          "oklch(15% 0.002 95.2)",
+          "oklch(24% 0.004 95.2)",
+          "oklch(35% 0.007 95.2)",
+          "oklch(46% 0.010 95.2)",
+          "oklch(58% 0.011 95.2)",
+          "oklch(70% 0.008 95.2)",
+          "oklch(83% 0.004 95.2)",
+          "oklch(95% 0.002 95.2)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Gallery Ink",
+        "canonical": "#211e18",
+        "tonalRamp": [
+          "oklch(15% 0.002 84.6)",
+          "oklch(24% 0.004 84.6)",
+          "oklch(35% 0.008 84.6)",
+          "oklch(46% 0.011 84.6)",
+          "oklch(58% 0.012 84.6)",
+          "oklch(70% 0.009 84.6)",
+          "oklch(83% 0.005 84.6)",
+          "oklch(95% 0.002 84.6)"
+        ]
+      },
+      "plum": {
+        "role": "primary",
+        "displayName": "Warm Charcoal",
+        "canonical": "#332c25",
+        "tonalRamp": [
+          "oklch(15% 0.003 67.1)",
+          "oklch(24% 0.006 67.1)",
+          "oklch(35% 0.010 67.1)",
+          "oklch(46% 0.014 67.1)",
+          "oklch(58% 0.016 67.1)",
+          "oklch(70% 0.012 67.1)",
+          "oklch(83% 0.006 67.1)",
+          "oklch(95% 0.002 67.1)"
+        ]
+      },
+      "magenta": {
+        "role": "secondary",
+        "displayName": "Brick Red",
+        "canonical": "#a23626",
+        "tonalRamp": [
+          "oklch(15% 0.026 31.2)",
+          "oklch(24% 0.051 31.2)",
+          "oklch(35% 0.095 31.2)",
+          "oklch(46% 0.131 31.2)",
+          "oklch(58% 0.146 31.2)",
+          "oklch(70% 0.106 31.2)",
+          "oklch(83% 0.058 31.2)",
+          "oklch(95% 0.022 31.2)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Pencil Rule",
+        "canonical": "#b8b3a5",
+        "tonalRamp": [
+          "oklch(15% 0.004 90.6)",
+          "oklch(24% 0.007 90.6)",
+          "oklch(35% 0.013 90.6)",
+          "oklch(46% 0.018 90.6)",
+          "oklch(58% 0.020 90.6)",
+          "oklch(70% 0.015 90.6)",
+          "oklch(83% 0.008 90.6)",
+          "oklch(95% 0.003 90.6)"
+        ]
+      },
+      "photo-paper": {
+        "role": "neutral",
+        "displayName": "Print Stock",
+        "canonical": "#e7e3d8",
+        "tonalRamp": [
+          "oklch(15% 0.003 90.2)",
+          "oklch(24% 0.005 90.2)",
+          "oklch(35% 0.010 90.2)",
+          "oklch(46% 0.014 90.2)",
+          "oklch(58% 0.015 90.2)",
+          "oklch(70% 0.011 90.2)",
+          "oklch(83% 0.006 90.2)",
+          "oklch(95% 0.002 90.2)"
+        ]
+      },
+      "media-placeholder": {
+        "role": "neutral",
+        "displayName": "Matte Placeholder",
+        "canonical": "#d1cdbf",
+        "tonalRamp": [
+          "oklch(15% 0.004 93.7)",
+          "oklch(24% 0.007 93.7)",
+          "oklch(35% 0.013 93.7)",
+          "oklch(46% 0.018 93.7)",
+          "oklch(58% 0.020 93.7)",
+          "oklch(70% 0.014 93.7)",
+          "oklch(83% 0.008 93.7)",
+          "oklch(95% 0.003 93.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home headline and the basis of Project Story titles."
+      },
+      "section": {
+        "displayName": "Editorial Section",
+        "purpose": "Ruled section headings."
+      },
+      "reading": {
+        "displayName": "Note Prose",
+        "purpose": "Long-form Note body."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Small section and record labels."
+      },
+      "photo-caption": {
+        "displayName": "Photo Title",
+        "purpose": "Italic titles below photographs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "photo-rest",
+        "value": "4px 4px 0 rgb(33 30 24 / .16)",
+        "purpose": "Hard photo-mount offset at rest."
+      },
+      {
+        "name": "photo-lifted",
+        "value": "7px 7px 0 rgb(33 30 24 / .18)",
+        "purpose": "Offset on hover or focus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "action-wipe",
+        "value": ".42s cubic-bezier(.7,0,.24,1)",
+        "purpose": "Directional action-link wipe."
+      },
+      {
+        "name": "photo-lift",
+        "value": ".4s ease",
+        "purpose": "Photo mount lift and shadow offset."
+      },
+      {
+        "name": "editorial-reveal",
+        "value": ".65s cubic-bezier(.2,.65,.25,1)",
+        "purpose": "Clipped image reveal and project thumbnail scale."
+      },
+      {
+        "name": "page-transition",
+        "value": ".32s cubic-bezier(.22,1,.36,1)",
+        "purpose": "Fade and 10px entry offset on route change."
+      },
+      {
+        "name": "indexed-echo",
+        "value": ".7s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Oversized row-number fade and scale."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Outline action link",
+      "kind": "button",
+      "refersTo": "action-link",
+      "description": "Ruled link with a directional ink wipe.",
+      "html": "<a class=\"ds-action\" href=\"#\"><span class=\"ds-action-label\">View project <svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M3 9 9 3M4 3h5v5\" stroke=\"currentColor\"/></svg></span><span class=\"ds-action-wipe\" aria-hidden=\"true\"><span class=\"ds-action-label\">View project <svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M3 9 9 3M4 3h5v5\" stroke=\"currentColor\"/></svg></span></span></a>",
+      "css": ".ds-action{position:relative;display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:.5rem .875rem;overflow:hidden;border:1px solid var(--color-ink,#211e18);color:var(--color-ink,#211e18);font:600 10px var(--font-sans,\"Helvetica Neue\",Arial,sans-serif);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}.ds-action-label{display:inline-flex;gap:1.25rem;align-items:center}.ds-action-wipe{position:absolute;inset:0;display:flex;align-items:center;padding-inline:inherit;pointer-events:none;background:var(--color-ink,#211e18);color:var(--color-cream,#f2f0e8);clip-path:inset(0 100% 0 0);transition:clip-path .42s cubic-bezier(.7,0,.24,1)}.ds-action:is(:hover,:focus-visible,:active) .ds-action-wipe{clip-path:inset(0)}.ds-action:focus-visible{outline:2px solid var(--color-magenta,#a23626);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-action-wipe{transition:none}}"
+    },
+    {
+      "name": "Mobile navigation",
+      "kind": "nav",
+      "refersTo": "mobile-nav",
+      "description": "Dark, numbered route list below the mobile header.",
+      "html": "<nav class=\"ds-menu\" aria-label=\"Mobile navigation\"><p class=\"ds-menu-label\">Look around</p><a class=\"ds-menu-link\" href=\"/archive\">Archive <span class=\"ds-menu-number\">01</span></a><a class=\"ds-menu-link\" href=\"/notes\">Notes <span class=\"ds-menu-number\">02</span></a></nav>",
+      "css": ".ds-menu{background:var(--color-plum,#332c25);color:var(--color-cream,#f2f0e8);padding:2rem 1.5rem}.ds-menu-label{margin:0 0 2rem;font:10px monospace;text-transform:uppercase;letter-spacing:.22em;opacity:.55}.ds-menu-link{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgb(242 240 232 / .25);padding:1.25rem 0;font:italic 3rem/1 var(--font-display,Didot,\"Bodoni 72\",\"Times New Roman\",serif);color:inherit;text-decoration:none}.ds-menu-link:first-of-type{border-top:1px solid rgb(242 240 232 / .25)}.ds-menu-number{font:1rem var(--font-sans,\"Helvetica Neue\",Arial,sans-serif)}.ds-menu-link:hover{text-decoration:underline}.ds-menu-link:focus-visible{outline:2px solid var(--color-cream,#f2f0e8);outline-offset:2px}.ds-menu-link:active{opacity:.85}"
+    },
+    {
+      "name": "Indexed row",
+      "kind": "custom",
+      "refersTo": "indexed-row",
+      "description": "The shared Work and Notes row with a hollow numeral echo.",
+      "html": "<a class=\"ds-row\" href=\"/work/a-room-full-of-lights\"><span class=\"ds-row-echo\" aria-hidden=\"true\">01</span><span class=\"ds-row-number\">01</span><span class=\"ds-row-title\">A room full of lights</span><span class=\"ds-row-action\">View project <svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M3 9 9 3M4 3h5v5\" stroke=\"currentColor\"/></svg></span></a>",
+      "css": ".ds-row{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:end;overflow:hidden;padding:2rem 1.25rem;border-bottom:1px solid rgb(33 30 24/.2);color:var(--color-ink,#211e18);text-decoration:none}.ds-row-number{font:12px monospace;color:var(--color-magenta,#a23626);letter-spacing:.18em}.ds-row-title{font:italic 2.25rem/.9 var(--font-display,Didot,\"Bodoni 72\",\"Times New Roman\",serif)}.ds-row-action{grid-column:2;justify-self:start;width:max-content;padding-bottom:.25rem;border-bottom:1px solid transparent;font:600 12px var(--font-sans,\"Helvetica Neue\",Arial,sans-serif);text-transform:uppercase;letter-spacing:.16em;transition:border-color .3s,transform .3s}.ds-row-echo{position:absolute;right:2rem;top:50%;z-index:-1;transform:translateY(-50%) scale(.95);color:transparent;opacity:0;font:clamp(7rem,15vw,14rem)/1 var(--font-display,Didot,\"Bodoni 72\",\"Times New Roman\",serif);-webkit-text-stroke:1px rgb(193 58 131/.45);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}.ds-row:hover .ds-row-echo{opacity:1;transform:translateY(-50%) scale(1)}.ds-row:is(:hover,:active) .ds-row-action{border-color:var(--color-magenta,#a23626);transform:translateX(.25rem)}.ds-row:focus-visible{outline:2px solid var(--color-magenta,#a23626);outline-offset:0px}@media(prefers-reduced-motion:reduce){.ds-row-echo,.ds-row-action{transition:none}}"
+    },
+    {
+      "name": "Photo mount",
+      "kind": "custom",
+      "refersTo": "photo-mount",
+      "description": "Archive photo crop, hard offset shadow, title, and byline.",
+      "html": "<button class=\"ds-frame\" type=\"button\" aria-label=\"View photograph: Below the treeline. Blue water between forested mountain slopes.\"><span class=\"ds-frame-image\"></span><span class=\"ds-frame-title\">Below the treeline</span><span class=\"ds-frame-byline\">Kazakhstan · Early spring 2024</span></button>",
+      "css": ".ds-frame{cursor:zoom-in;display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;color:var(--color-ink,#211e18)}.ds-frame-image{display:block;aspect-ratio:1.5;background:radial-gradient(ellipse at center,transparent 38%,rgb(0 0 0/.09) 74%,rgb(0 0 0/.28) 100%),center/cover url(\"/images/archive/thumbnails/travel-12.webp\");box-shadow:4px 4px 0 rgb(33 30 24/.16);transition:transform .4s ease,box-shadow .4s ease}.ds-frame:is(:hover,:focus-visible) .ds-frame-image{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgb(33 30 24/.18)}.ds-frame:active .ds-frame-image{transform:translate(-1px,-1px)}.ds-frame:focus-visible{outline:2px solid var(--color-magenta,#a23626);outline-offset:5px}.ds-frame-title{display:block;margin-top:.8rem;font:italic 1.15rem/1.1 var(--font-display,Didot,\"Bodoni 72\",\"Times New Roman\",serif)}.ds-frame-byline{display:block;margin-top:.35rem;font:.6875rem var(--font-sans,\"Helvetica Neue\",Arial,sans-serif);letter-spacing:.08em;opacity:.8}@media(prefers-reduced-motion:reduce){.ds-frame-image{transition:none}}"
+    },
+    {
+      "name": "Note tag",
+      "kind": "chip",
+      "refersTo": "note-tag",
+      "description": "An uppercase metadata label; intentionally not interactive.",
+      "html": "<span class=\"ds-tag\">Graphics</span>",
+      "css": ".ds-tag{display:inline-block;border:1px solid rgb(33 30 24/.25);color:var(--color-ink,#211e18);padding:.25rem .5rem;font:500 10px var(--font-sans,\"Helvetica Neue\",Arial,sans-serif);text-transform:uppercase;letter-spacing:.14em}"
+    },
+    {
+      "name": "Archive lightbox",
+      "kind": "custom",
+      "description": "The photograph and its caption on a deep backdrop.",
+      "html": "<figure class=\"ds-lightbox\"><button class=\"ds-lightbox-close\" type=\"button\" aria-label=\"Close frame\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><path d=\"m5 5 10 10M15 5 5 15\" stroke=\"currentColor\"/></svg></button><div class=\"ds-lightbox-image\" role=\"img\" aria-label=\"Blue water between forested mountain slopes\"></div><figcaption class=\"ds-lightbox-caption\">Below the treeline<br><span class=\"ds-lightbox-byline\">Kazakhstan · Early spring 2024</span></figcaption></figure>",
+      "css": ".ds-lightbox{position:relative;margin:0;padding:6%;background:rgb(34 19 49/.97);color:var(--color-cream,#f2f0e8);font:.8125rem var(--font-sans,\"Helvetica Neue\",Arial,sans-serif);text-align:center}.ds-lightbox-close{position:absolute;z-index:1;top:.45rem;right:.45rem;padding:.3rem;display:grid;place-items:center;border:1px solid rgb(248 240 223/.5);background:transparent;color:inherit;cursor:pointer}.ds-lightbox-close:is(:hover,:active){color:#f7d77b}.ds-lightbox-close:focus-visible{outline:2px solid var(--color-cream,#f2f0e8);outline-offset:2px}.ds-lightbox-image{aspect-ratio:800/360;background:center/cover url(\"/images/archive/thumbnails/travel-12.webp\");mask-image:radial-gradient(ellipse at center,#000 38%,rgb(0 0 0/.91) 74%,rgb(0 0 0/.72) 100%)}.ds-lightbox-caption{margin-top:.8rem}.ds-lightbox-byline{display:block;margin-top:.35rem;font-size:.6875rem;letter-spacing:.08em;opacity:.8}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Independent Gallery",
+    "overview": "The site feels like a small independent exhibition laid out on uncoated paper. The photographs and project imagery command the room; the type gives each piece a title, a label, and enough space to be looked at on its own.\n\nThe visual rhythm comes from switching between asymmetric spreads, quiet catalogue rows, and narrow reading columns. Grain and edge shadows make the photo mounts feel tangible. Navigation keeps to the edges, while a few precise interactions reward a closer look.",
+    "keyCharacteristics": [
+      "Warm paper, near-black ink, and sparing brick-red accents.",
+      "Large, tightly set serif titles; compact labels and comfortable prose.",
+      "Square picture edges, fine rules, and asymmetry with a clear reading order.",
+      "Tactile depth around photographs; flat surfaces everywhere else except where contrast marks a change of pace."
+    ],
+    "rules": [
+      {
+        "name": "The Accent as Annotation Rule",
+        "body": "Use red to mark a label, state, or detail. Let the photographs and project media supply the large areas of color.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do frame images with fine rules, breathing room, or the existing photo mount instead of ornamental cards.",
+      "Do keep long reading in sans serif and reserve tight display leading for headings.",
+      "Do use motion to reveal or acknowledge interaction: the existing photo lift, outline wipe, and subtle page transition are the reference. Keep scroll-linked parallax feature-gated and respect reduced motion.",
+      "Do keep photo titles, bylines, and accessible descriptions distinct."
+    ],
+    "donts": [
+      "Don't add rounded cards, soft drop shadows, or filled accent panels as defaults.",
+      "Don't duplicate the textured home spread behind the Archive introduction.",
+      "Don't use hollow numerals, hover effects, or color alone to communicate information.",
+      "Don't assume the same system serif renders on every device; check wrapping and spacing at desktop and mobile widths."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "098fa191cf06d1c0ec9274de788b75fe42a38f50b083cf05cb1e21f8458bf742"
+  }
+}
